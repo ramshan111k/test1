@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta and title -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASPI — Abdii Sabaa Programming Institution</title>
+  <meta name="description" content="ASPI — Abdii Sabaa Programming Institution official website." />
+
+  <!-- Fonts and CSS frameworks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Site styles -->
+  <style>
+    /* Global */
+    :root {
+      --aspi-primary: #0d6efd;
+      --aspi-dark: #1f2023;
+    }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: #222;
+      background: #fff;
+    }
+    .hidden { display: none !important; }
+
+    /* Topbar */
+    .topbar { background: var(--aspi-dark); color: #fff; font-size: 13px; padding: 6px 0; }
+
+    /* Header */
+    header { background: #fff; border-bottom: 1px solid #eaeef4; }
+    .main-nav .nav-link { color: #333; font-weight: 600; }
+    .main-nav .nav-link:hover { color: var(--aspi-primary); }
+    .btn-primary { background: var(--aspi-primary); color: #fff; border: none; padding: 8px 12px; border-radius: 8px; }
+    .btn-outline-light { border: 1px solid #fff; color: #fff; padding: 8px 12px; border-radius: 8px; }
+    .menu-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid #d9dee6; background: #fff; }
+
+    /* Hero with coding background */
+    .hero {
+      position: relative;
+      min-height: 420px;
+      margin: 24px 0;
+      border-radius: 12px;
+      overflow: hidden;
+      color: #fff;
+      background: url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+    .hero::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,.55); }
+    .hero .container { position: relative; padding: 40px 24px; }
+    .hero h1, .hero p { text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+    .hero-card {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.3);
+      color: #fff;
+      padding: 18px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Cards and sections */
+    .page-card { background: #fff; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,.08); padding: 18px; margin: 20px 0; }
+
+    /* Footer */
+    .footer { background: var(--aspi-dark); color: #fff; margin-top: 32px; }
+    .footer a { color: #eaeef4; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .footer-inner { padding: 26px 0; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+    .footer-bottom { border-top: 1px solid #3a3d44; padding: 12px 0; font-size: 12px; color: #cbd5e1; }
+
+    /* Modal */
+    .modal-content { border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container d-flex justify-content-between">
+      <div>ASPI Library | Alumni | Services | Linkages</div>
+      <div>English</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container py-3 d-flex align-items-center justify-content-between">
+      <a class="d-flex align-items-center text-decoration-none" href="#">
+        <strong class="h5 mb-0 d-block">ASPI</strong>
+        <span class="small text-muted ms-2">Abdii Sabaa Programming Institution</span>
+      </a>
+      <nav class="nav main-nav">
+        <a class="nav-link" href="#" data-link="about">About</a>
+        <a class="nav-link" href="#" data-link="academic">Academic</a>
+        <a class="nav-link" href="#" data-link="admission">Admission</a>
+        <a class="nav-link" href="#" data-link="research">Research</a>
+        <a class="btn btn-primary ms-2" href="#" data-link="admission">Apply now</a>
+      </nav>
+      <!-- Bars button -->
+      <button class="menu-btn d-md-none" id="mobileMenuBtn" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+  <!-- Hero -->
+  <section class="hero text-center" id="home">
+    <div class="container">
+      <h1 class="display-5 fw-bold">Innovate. Code. Impact.</h1>
+      <p class="lead">ASPI empowers developers and researchers to build solutions for real-world challenges.</p>
+      <a class="btn btn-primary me-2" href="#" data-link="academic">Explore programs</a>
+      <a class="btn btn-outline-light" href="#" data-link="admission">Admission</a>
+    </div>
+  </section>
+
+  <!-- Page sections -->
+  <div class="container">
+    <!-- About -->
+    <section class="page-card" id="about">
+      <h2>About ASPI</h2>
+      <p><strong>🖥 Online Course — @Abdii_Sabaa_University</strong></p>
+      <p style="font-weight:800;color:#ff6b6b;">🚀 'Full-Stack' developer ta'aa!</p>
+      <p>Fedhii Weebsaayitii mataa keessanii akkasumas Appilikeeshinoota garaa garaa hojjechuu qabaattanii ... Mul'ata keessan gara qabatamaatti jijjiiraa!</p>
+
+      <div class="page-card" style="background:#f9fbff;">
+        <p><strong>Koorsiin Kun Eenyuufi? (Fedhii Keessan Guutuuf)</strong></p>
+        <ul>
+          <li><strong>Namoota Hojii Barbaadan:</strong> Portfolio cimaa ijaaruu fi hojii kaffaltii olaanaa argachuu.</li>
+          <li><strong>Kalaqtoota Mul'ata Qaban:</strong> Apps fi weebsaayitii mataa isaanii ofiin ijaarrachuu.</li>
+        </ul>
+      </div>
+
+      <div class="page-card" style="background:#fff7f7;">
+        <p><strong>Maal Barattu?</strong></p>
+        <ul>
+          <li><strong>Full-Stack Web:</strong> Responsive sites, frameworks, deployment/workflow.</li>
+          <li><strong>Mobile Apps:</strong> Swift, Android Studio, React Native, Flutter.</li>
+          <li><strong>Node.js Backend:</strong> Express, REST, Auth, Security.</li>
+          <li><strong>Python Backend:</strong> FastAPI, Django.</li>
+          <li><strong>BaaS:</strong> Firebase, Appwrite.</li>
+          <li><strong>AI for Devs:</strong> Coding assist, debugging, AI features in apps.</li>
+        </ul>
+      </div>
+
+      <div class="page-card" style="background:#f0f9ff;">
+        <p><strong>📋 Overview</strong></p>
+        <ul>
+          <li>100% Online</li>
+          <li>On-demand videos</li>
+          <li>Live classes</li>
+          <li>Practical, build-focused</li>
+          <li>Experienced instructors</li>
+        </ul>
+      </div>
+
+      <div class="page-card" style="background:#fffdf5;">
+        <p><strong>💰 Gatii</strong></p>
+        <ul>
+          <li>Simisteera 1: Qarshii 1000</li>
+          <li>Waggaa 1: Qarshii 1850</li>
+        </ul>
+      </div>
+
+      <!-- Amma Galmaa'aa link opens modal -->
+      <div class="mt-3 d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#registerModal">✉️ Amma Galmaa'aa: @jonamiyet</a>
+        <a class="btn btn-outline-light" href="#">📡 MIIDIYAA @ABDII_SABAA 📡</a>
+      </div>
+
+      <p class="mt-3">Odeeffannoo barnootaa @Abdii_Sabaa_University irratti hordofaa! SABA GUDDAA WAAN TAANEEF MIIDIYAA GUDDAATU NUUF MALA!</p>
+    </section>
+
+    <!-- Academic -->
+    <section class="page-card hidden" id="academic">
+      <h2>Academic programs</h2>
+      <p><strong>Programs overview</strong></p>
+      <ul>
+        <li><strong>Full-Stack Web Development:</strong> Front-end + Back-end + Deployment.</li>
+        <li><strong>Mobile App Development:</strong> React Native, Flutter, Swift, Android Studio.</li>
+        <li><strong>AI for Developers:</strong> AI tools, workflows, features in apps.</li>
+      </ul>
+      <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="#" data-link="admission">Start application</a>
+        <a class="btn btn-outline-light" href="#" data-link="about">Learn more</a>
+      </div>
+    </section>
+
+    <!-- Admission -->
+    <section class="page-card hidden" id="admission">
+      <h2>Admission</h2>
+      <p><strong>Galmee fi Odeeffannoo</strong></p>
+      <p>Barattooti full stack website development fi mobile app development lafa feetan ... @jonamiyet qunnamuun galmaa’aa.</p>
+      <p><strong>Galmaa’uuf Laptop/Desktop dirqama.</strong></p>
+
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" href="#" data-bs-toggle="modal" data-bs-target="#registerModal">ADMISSION — Galmaa’uuf tuqaa</a>
+        <a class="btn btn-outline-light" href="#">Ibsa ballaa argachuuf as tuqaa</a>
+      </div>
+
+      <p class="mt-3">📡 MIIDIYAA @ABDII_SABAA 📡</p>
+    </section>
+
+    <!-- Research -->
+    <section class="page-card hidden" id="research">
+      <h2>Research office</h2>
+      <p><strong>Yeroodhaaf sararraan (online) nu qunnamuu dandeessu</strong></p>
+      <p>Research partnerships, data initiatives, and tooling studies are open. Contact us online for collaboration.</p>
+      <div class="d-flex gap-2">
+        <a class="btn btn-primary" href="#">Contact research office</a>
+        <a class="btn btn-outline-light" href="#" data-link="about">Back to about</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- Registration Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-labelledby="registerTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="registerTitle">Registration Form</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="regForm">
+            <div class="mb-2">
+              <label class="form-label">Full name</label>
+              <input type="text" class="form-control" name="name" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Age</label>
+              <input type="number" class="form-control" name="age" min="10" max="100" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Gender</label>
+              <select class="form-select" name="gender" required>
+                <option value="">Select...</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+                <option>Prefer not to say</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Phone number</label>
+              <input type="tel" class="form-control" name="phone" placeholder="+251..." required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Gmail</label>
+              <input type="email" class="form-control" name="email" placeholder="example@gmail.com" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Grade / Education level</label>
+              <input type="text" class="form-control" name="grade" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Program interest</label>
+              <select class="form-select" name="program" required>
+                <option value="">Select...</option>
+                <option>Full-Stack Web Development</option>
+                <option>Mobile App Development</option>
+                <option>AI for Developers</option>
+              </select>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Preferred start date</label>
+              <input type="date" class="form-control" name="startDate">
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Comments</label>
+              <textarea class="form-control" name="comments" rows="3" placeholder="Anything we should know?"></textarea>
+            </div>
+          </form>
+          <div id="regAlert" class="alert alert-success mt-3 hidden" role="alert">
+            Thank you! Your registration info is captured.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button class="btn btn-primary" id="regSubmitBtn">Submit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Homepage: Announcements -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Latest announcements</h2>
+        <a href="#" class="text-primary" data-link="about">View all</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <article class="card h-100">
+            <div class="card-body">
+              <span class="badge bg-info mb-2">Announcement</span>
+              <h3 class="h6">ASPI Leadership signs KPI contract for 2018 E.C.</h3>
+              <p class="small text-muted mb-2">Last updated: 29 October 2025</p>
+              <p>ASPI strengthens institutional excellence with new performance indicators.</p>
+              <a href="#" class="stretched-link" data-link="about">Read more</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100">
+            <div class="card-body">
+              <span class="badge bg-success mb-2">Visit</span>
+              <h3 class="h6">Delegation visits ASPI to explore collaboration</h3>
+              <p class="small text-muted mb-2">Last updated: 28 October 2025</p>
+              <p>High-level delegation discusses innovation and joint programs.</p>
+              <a href="#" class="stretched-link" data-link="about">Read more</a>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100">
+            <div class="card-body">
+              <span class="badge bg-warning mb-2">Event</span>
+              <h3 class="h6">Hackathon: Building civic tech solutions</h3>
+              <p class="small text-muted mb-2">Happening: 12 December 2025</p>
+              <p>Join ASPI’s 48-hour hackathon focused on community impact.</p>
+              <a href="#" class="stretched-link" data-link="about">Read more</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Homepage: Quick links -->
+  <section class="bg-light py-4">
+    <div class="container">
+      <h2 class="h5 mb-3">Quick links</h2>
+      <div class="row g-3">
+        <div class="col-6 col-md-3">
+          <a class="btn btn-outline-primary w-100" href="#" data-link="admission">Admissions</a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="btn btn-outline-primary w-100" href="#" data-link="academic">Programs</a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="btn btn-outline-primary w-100" href="#" data-link="research">Research</a>
+        </div>
+        <div class="col-6 col-md-3">
+          <a class="btn btn-outline-primary w-100" href="#">Library</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Homepage: Schools / Centers -->
+  <section class="py-5">
+    <div class="container">
+      <h2 class="h4 mb-3">Schools and centers</h2>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">School of Software Engineering</h3>
+              <p>Undergraduate and graduate tracks in software design, systems, and DevOps.</p>
+              <a href="#" class="stretched-link" data-link="academic">Explore</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">Center for AI and Data Science</h3>
+              <p>Applied ML, NLP, and computer vision research with industry partners.</p>
+              <a href="#" class="stretched-link" data-link="academic">Explore</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">School of Information Systems</h3>
+              <p>Enterprise systems, databases, and digital transformation.</p>
+              <a href="#" class="stretched-link" data-link="academic">Explore</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">Entrepreneurship Development Center (ASPI EDC)</h3>
+              <p>Incubation, innovation, and startup acceleration initiatives.</p>
+              <a href="#" class="stretched-link" data-link="academic">Explore</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Homepage: Events -->
+  <section class="bg-light py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Upcoming events</h2>
+        <a href="#" class="text-primary">View calendar</a>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">Tech Talk: Modern Web Security</h3>
+              <p class="small text-muted">Dec 20, 2025 — ASPI Auditorium</p>
+              <p>Best practices for secure web apps in 2025.</p>
+              <a href="#" class="stretched-link" data-link="academic">Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">Workshop: Data Pipelines</h3>
+              <p class="small text-muted">Jan 10, 2026 — Lab 2</p>
+              <p>Hands-on with ETL and orchestration tools.</p>
+              <a href="#" class="stretched-link" data-link="academic">Details</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h3 class="h6">Career Fair</h3>
+              <p class="small text-muted">Jan 25, 2026 — Courtyard</p>
+              <p>Meet local and international tech employers.</p>
+              <a href="#" class="stretched-link" data-link="academic">Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer text-white mt-5">
+    <div class="container footer-inner">
+      <div>
+        <h3>ASPI</h3>
+        <p>Abdii Sabaa Programming Institution — Adama, Oromia Region, Ethiopia.</p>
+        <p>Email: info@aspi.edu</p>
+        <p>Phone: +251-XX-XXX-XXXX</p>
+      </div>
+      <div>
+        <h3>Resources</h3>
+        <p><a href="#">Library</a></p>
+        <p><a href="#">Alumni</a></p>
+        <p><a href="#">Services</a></p>
+        <p><a href="#">Linkages</a></p>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <p><a href="#">Facebook</a></p>
+        <p><a href="#">X/Twitter</a></p>
+        <p><a href="#">LinkedIn</a></p>
+        <p><a href="#">YouTube</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">© 2025 ASPI. All rights reserved.</div>
+  </footer>
+  <!-- JS: Bootstrap and interactivity -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sections router (header links and quick links)
+    const sections = ["about","academic","admission","research"];
+    function showSection(id) {
+      sections.forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.classList.toggle("hidden", s !== id);
+      });
+      history.replaceState(null, "", "#" + id);
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+    const initial = sections.includes(location.hash.replace("#","")) ? location.hash.replace("#","") : "about";
+    showSection(initial);
+
+    document.querySelectorAll("[data-link]").forEach(link => {
+      link.addEventListener("click", (e) => {
+        const id = link.getAttribute("data-link");
+        if (sections.includes(id)) {
+          e.preventDefault();
+          showSection(id);
+        }
+      });
+    });
+
+    // Bars button (☰) on-pressed: open/close a simple offcanvas-style menu
+    // Create a lightweight mobile menu dynamically to keep the file simple
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+
+    // Build mobile menu container
+    const mobileMenu = document.createElement("div");
+    mobileMenu.id = "mobileMenu";
+    mobileMenu.style.position = "fixed";
+    mobileMenu.style.top = "0";
+    mobileMenu.style.right = "0";
+    mobileMenu.style.bottom = "0";
+    mobileMenu.style.width = "280px";
+    mobileMenu.style.background = "#fff";
+    mobileMenu.style.boxShadow = "-2px 0 12px rgba(0,0,0,.12)";
+    mobileMenu.style.transform = "translateX(100%)";
+    mobileMenu.style.transition = "transform .25s ease";
+    mobileMenu.style.zIndex = "1050";
+
+    // Menu inner HTML
+    mobileMenu.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px;border-bottom:1px solid #eee;">
+        <strong>ASPI Menu</strong>
+        <button class="btn btn-sm btn-secondary" id="closeMobileMenu">Close</button>
+      </div>
+      <div style="display:grid;gap:.5rem;padding:.75rem 1rem;">
+        <a class="btn btn-light" href="#" data-link="about">About</a>
+        <a class="btn btn-light" href="#" data-link="academic">Academic</a>
+        <a class="btn btn-light" href="#" data-link="admission">Admission</a>
+        <a class="btn btn-light" href="#" data-link="research">Research</a>
+        <a class="btn btn-primary" href="#" data-link="admission">Apply now</a>
+      </div>
+    `;
+    document.body.appendChild(mobileMenu);
+
+    function openMobileMenu() {
+      mobileMenu.style.transform = "translateX(0)";
+    }
+    function closeMobileMenu() {
+      mobileMenu.style.transform = "translateX(100%)";
+    }
+
+    // On-pressed event for bars button
+    mobileBtn?.addEventListener("click", () => {
+      const isClosed = mobileMenu.style.transform.includes("100%");
+      if (isClosed) openMobileMenu(); else closeMobileMenu();
+    });
+
+    // Close button inside menu
+    document.getElementById("closeMobileMenu")?.addEventListener("click", closeMobileMenu);
+
+    // Close when clicking outside menu (overlay behavior)
+    document.addEventListener("click", (e) => {
+      const withinMenu = mobileMenu.contains(e.target);
+      const pressedBars = e.target === mobileBtn;
+      if (!withinMenu && !pressedBars) closeMobileMenu();
+    });
+
+    // Re-bind data-link inside the mobile menu
+    mobileMenu.querySelectorAll("[data-link]").forEach(link => {
+      link.addEventListener("click", (e) => {
+        const id = link.getAttribute("data-link");
+        if (sections.includes(id)) {
+          e.preventDefault();
+          showSection(id);
+          closeMobileMenu();
+        }
+      });
+    });
+
+    // Registration form submit (modal)
+    const regForm = document.getElementById("regForm");
+    const regAlert = document.getElementById("regAlert");
+    const regSubmitBtn = document.getElementById("regSubmitBtn");
+
+    regSubmitBtn?.addEventListener("click", (e) => {
+      e.preventDefault();
+      if (!regForm) return;
+
+      // Basic validation
+      const data = Object.fromEntries(new FormData(regForm).entries());
+      const requiredFields = ["name","age","gender","phone","email","grade","program"];
+      const missing = requiredFields.filter(f => !data[f] || String(data[f]).trim() === "");
+      if (missing.length) {
+        alert("Please complete all required fields: " + missing.join(", "));
+        return;
+      }
+
+      // Simulate successful capture
+      regAlert?.classList.remove("hidden");
+      regAlert?.scrollIntoView({ behavior: "smooth", block: "center" });
+
+      // Optionally close modal after short delay
+      setTimeout(() => {
+        const modalElement = document.getElementById("registerModal");
+        const modalInstance = bootstrap.Modal.getInstance(modalElement) || new bootstrap.Modal(modalElement);
+        modalInstance.hide();
+        regAlert?.classList.add("hidden");
+        regForm.reset();
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
